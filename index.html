@@ -1,18 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SKUPE — Look beyond the label. Explore skincare ingredients and compare formulations.">
     <title>SKUPE | Look Beyond the Label</title>
+    <meta name="claude:search" content="SKUPE is a skincare comparison site. Search real products, compare two to four in the same category, and see shared ingredients, list order, functions and prices with source links. Includes a paste-a-list tool and an ingredient library. Deep rose and cream, with a diagram linking matching ingredients.">
+    <meta name="description" content="SKUPE — Look beyond the label. Explore skincare ingredients and compare formulations.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23754B4D'/%3E%3Cpath d='M16 6c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z' fill='%23F7F1E9'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
 
     <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo">SKUPE<span>.</span></a>
+        <nav class="navbar" aria-label="Main">
+            <a href="#home" class="logo">SKUPE<span>.</span></a>
 
             <div class="nav-links">
                 <a href="#home">Home</a>
@@ -23,75 +25,208 @@
         </nav>
     </header>
 
-    <main>
-        <section class="hero" id="home">
-            <p class="eyebrow">SKINCARE · SCIENCE · TRANSPARENCY</p>
+    <main id="main" tabindex="-1">
+        <!-- HOME -->
+        <div data-view="home">
+            <section class="hero">
+                <div class="hero-text">
+                    <h1>Look beyond<br>the label.</h1>
 
-            <h1>Look beyond<br>the label.</h1>
+                    <p class="hero-description">
+                        Understand ingredients. Explore formulations.
+                        Discover skincare alternatives through science.
+                    </p>
 
-            <p class="hero-description">
-                Understand ingredients. Explore formulations.
-                Discover skincare alternatives through science.
-            </p>
+                    <form class="search-container" data-search>
+                        <input
+                            type="search"
+                            id="home-search"
+                            placeholder="Search a skincare product or brand..."
+                            aria-label="Search skincare products"
+                        >
+                        <button type="submit">Search</button>
+                    </form>
 
-            <div class="search-container">
-                <input
-                    type="text"
-                    placeholder="Search a skincare product or brand..."
-                    aria-label="Search skincare products"
-                >
-                <button type="button">Search</button>
+                    <p class="hero-note">
+                        Looking for one ingredient? <a href="#ingredients">Search the library</a>
+                        or <a href="#analyze">paste an ingredient list</a>.
+                    </p>
+                </div>
+                <div class="hero-figure" id="hero-figure"></div>
+            </section>
+
+            <section class="discover">
+                <h2>What would you like to discover?</h2>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Product Comparison</h3>
+                        <p>Explore ingredient similarities and formulation differences.</p>
+                        <a href="#compare">Explore comparisons</a>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3>Ingredient Library</h3>
+                        <p>Understand cosmetic ingredients through chemistry and research.</p>
+                        <a href="#ingredients">Explore ingredients</a>
+                    </article>
+
+                    <article class="feature-card">
+                        <h3>Ingredient Analysis</h3>
+                        <p>Paste an ingredient list to begin exploring its composition.</p>
+                        <a href="#analyze">Analyze ingredients</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="featured">
+                <h2>Browse by category</h2>
+                <div id="home-categories"></div>
+                <h2 class="brands-title">Brands</h2>
+                <p id="home-brands" class="brands"></p>
+            </section>
+
+            <section class="about-teaser">
+                <h2>Curiosity meets chemistry.</h2>
+                <p>
+                    Inspired by a curiosity for skincare and the science
+                    explored through AP Chemistry, SKUPE aims to make
+                    product formulations easier to understand.
+                </p>
+                <a href="#about">Read about SKUPE</a>
+            </section>
+        </div>
+
+        <!-- PRODUCT SEARCH -->
+        <div data-view="search" class="page" hidden>
+            <h1>Products</h1>
+            <form id="filters" class="filters">
+                <label class="wide">Product or brand
+                    <input type="search" id="f-q" placeholder="Try niacinamide or Naturium">
+                </label>
+                <label>Market
+                    <select id="f-market"></select>
+                </label>
+                <label>Category
+                    <select id="f-category"></select>
+                </label>
+                <label>Brand
+                    <select id="f-brand"></select>
+                </label>
+                <label>Function
+                    <select id="f-function"></select>
+                </label>
+                <label>Must include
+                    <input type="text" id="f-include" list="ingredient-names" placeholder="Exact name, e.g. Glycerin">
+                </label>
+                <label>Must not include
+                    <input type="text" id="f-exclude" list="ingredient-names" placeholder="Exact name">
+                </label>
+                <label>Brand highlights
+                    <select id="f-key"></select>
+                </label>
+                <fieldset>
+                    <legend>Preferences</legend>
+                    <label class="check"><input type="checkbox" id="f-fragrance"> No listed fragrance</label>
+                    <label class="check"><input type="checkbox" id="f-alcohol"> No listed drying alcohol</label>
+                </fieldset>
+                <div class="filter-actions">
+                    <button type="submit">Apply</button>
+                    <button type="button" class="quiet" id="f-reset">Clear filters</button>
+                    <span id="f-pending" role="status"></span>
+                </div>
+            </form>
+            <datalist id="ingredient-names"></datalist>
+            <div id="results" aria-live="polite"></div>
+            <section class="block" id="live"></section>
+        </div>
+
+        <!-- COMPARISON -->
+        <div data-view="compare" class="page" hidden>
+            <h1>Compare products</h1>
+            <div id="picker" class="picker"></div>
+            <div id="comparison"></div>
+        </div>
+
+        <!-- PASTE A LIST -->
+        <div data-view="analyze" class="page" hidden>
+            <h1>Paste an ingredient list</h1>
+            <p class="lead">Copy the ingredients from a product and separate them with commas. The list stays in this page and is not saved or sent anywhere.</p>
+            <form id="analyze-form" class="analyze">
+                <label for="paste">Ingredient list</label>
+                <textarea id="paste" rows="6" placeholder="Water, Niacinamide, Glycerin, 1,2-Hexanediol, Xanthan Gum"></textarea>
+                <label for="paste-against">Compare it with</label>
+                <select id="paste-against"></select>
+                <button type="submit">Analyze list</button>
+            </form>
+            <div id="analysis" aria-live="polite"></div>
+        </div>
+
+        <!-- INGREDIENT LIBRARY -->
+        <div data-view="ingredients" class="page" hidden>
+            <h1>Ingredient library</h1>
+            <form id="ingredient-form" class="search-container on-page" role="search">
+                <input type="search" id="ingredient-q" placeholder="Search by INCI or common name, e.g. vitamin B3" aria-label="Search ingredients">
+                <button type="submit">Search</button>
+            </form>
+            <div id="ingredient-results" aria-live="polite"></div>
+        </div>
+        <div data-view="ingredient" class="page" hidden><div id="ingredient-detail"></div></div>
+
+        <!-- ABOUT -->
+        <div data-view="about" class="page about" hidden>
+            <h1>About SKUPE</h1>
+            <div class="prose">
+                <p class="lead">Hi, I'm Vedasri Pacharla, the student behind SKUPE.</p>
+                <p>
+                    The idea grew from my experience with AP Chemistry and my curiosity about skincare.
+                    Learning about chemical compounds, molecular properties, and the science behind everyday
+                    materials made me more curious about what goes into products people use every day.
+                    That curiosity led to a question: why can it be so difficult to tell whether two skincare
+                    products are genuinely similar, especially when one costs much more than the other?
+                </p>
+                <p>
+                    I created SKUPE to explore that question through technology, chemistry, and research.
+                    The goal is to make ingredient information easier to understand and product comparisons
+                    more transparent, so people can make more informed choices without having to navigate
+                    ingredient lists alone.
+                </p>
+
+                <h2 id="method">How the scores work</h2>
+                <dl class="method" id="method-list"></dl>
+                <p>The weights and limits are provisional. They still need testing against product pairs reviewed by hand, so treat every score as a starting point for reading the ingredients yourself.</p>
+
+                <h2>Where the data comes from</h2>
+                <p id="data-note"></p>
+                <p>Ingredient functions come from <a href="https://cosmileeurope.eu/inci/" target="_blank" rel="noopener">COSMILE Europe</a>, a European cosmetic ingredient database. Research summaries link to the original publication record.</p>
+                <p>For anything not in the verified list, you can search <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener">Open Beauty Facts</a> from the Products page. Volunteers add that data from packaging, so it can hold typing errors or old formulas. SKUPE keeps it apart from verified products, and it has no prices. It is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</p>
+
+                <h2>What SKUPE cannot tell you</h2>
+                <ul>
+                    <li>Whether two products will feel or work the same. A similar ingredient list is not proof of similar results.</li>
+                    <li>How much of an ingredient is inside, unless the brand states it. List order does not reveal exact amounts.</li>
+                    <li>Whether two names mean the same thing. SKUPE matches exact names, so "Water" and "Aqua (Water)" count as different.</li>
+                    <li>Whether a product is safe or right for you. SKUPE does not give medical advice. A dermatologist or pharmacist can.</li>
+                    <li>Anything about sunscreens yet. They need their own comparison of UV filters, SPF and UVA protection.</li>
+                </ul>
+                <p>SKUPE does not sell skincare, and it is not affiliated with any brand shown. It has no accounts and does not track visitors.</p>
             </div>
-
-            <p class="hero-note">
-                Better understanding starts with what's inside.
-            </p>
-        </section>
-
-        <section class="discover" id="compare">
-            <p class="eyebrow">EXPLORE SKUPE</p>
-            <h2>What would you like to discover?</h2>
-
-            <div class="feature-grid">
-                <article class="feature-card">
-                    <span>01</span>
-                    <h3>Product Comparison</h3>
-                    <p>Explore ingredient similarities and formulation differences.</p>
-                    <a href="#compare">Explore comparisons →</a>
-                </article>
-
-                <article class="feature-card" id="ingredients">
-                    <span>02</span>
-                    <h3>Ingredient Library</h3>
-                    <p>Understand cosmetic ingredients through chemistry and research.</p>
-                    <a href="#ingredients">Explore ingredients →</a>
-                </article>
-
-                <article class="feature-card">
-                    <span>03</span>
-                    <h3>Ingredient Analysis</h3>
-                    <p>Paste an ingredient list to begin exploring its composition.</p>
-                    <a href="#ingredients">Analyze ingredients →</a>
-                </article>
-            </div>
-        </section>
-
-        <section class="about" id="about">
-            <p class="eyebrow">THE IDEA BEHIND SKUPE</p>
-            <h2>Curiosity meets chemistry.</h2>
-            <p>
-                Inspired by a curiosity for skincare and the science
-                explored through AP Chemistry, SKUPE aims to make
-                product formulations easier to understand.
-            </p>
-        </section>
+        </div>
+        <noscript><p class="page">SKUPE needs JavaScript to search and compare products.</p></noscript>
     </main>
 
     <footer>
         <a href="#home" class="logo">SKUPE<span>.</span></a>
         <p>Look beyond the label.</p>
+        <p><a href="#about">About, data and limitations</a></p>
         <p>© 2026 SKUPE. Built by Vedasri Pacharla.</p>
     </footer>
 
+    <script src="js/matching.js"></script>
+    <script src="data/products.js"></script>
+    <script src="data/products-more.js"></script>
+    <script src="data/functions.js"></script>
+    <script src="data/ingredients.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
